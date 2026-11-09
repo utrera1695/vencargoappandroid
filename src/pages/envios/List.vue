@@ -93,6 +93,17 @@
                   <div style="width:10px;height:10px;border-radius:100%" class="q-mr-sm" :style="{ 'background-color': colorCircle(7)}" ></div>
                   <div v-if="item.shipment_status"> {{ item.shipment_status.title }} </div>
                 </div>
+
+                <div
+                  v-if="mostrarNotaEstimada(item)"
+                  class="nota-estimada q-mt-sm row no-wrap items-center"
+                >
+                  <q-icon name="info_outline" size="24px" class="q-mr-sm nota-estimada-icono" />
+                  <div class="nota-estimada-texto">
+                    La fecha que se muestra es la <strong>ESTIMADA</strong> de llegada a <strong>PUERTO VENEZOLANO</strong>
+                  </div>
+                </div>
+
                 <div
                   class="q-mb-sm"
                   v-if="isMapItem(item)"
@@ -491,6 +502,38 @@ export default {
         case 7: // 'Entregado':
           return '#00ea06 ' // verde
       }
+    },
+    mostrarNotaEstimada (item) {
+      if (!item) return false
+
+      const normalize = (str) =>
+        (str || '')
+          .toString()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .trim()
+          .toUpperCase()
+
+      const estadoEnvio = normalize(item.estado_envio)
+      const shipmentValor = normalize(item.shipment_status && item.shipment_status.valor)
+      const shipmentTitle = normalize(item.shipment_status && item.shipment_status.title)
+      const estadoPago = normalize(item.estado_pago)
+
+      const esPendientePorPago =
+        estadoEnvio === 'ENVIO-VENEZUELA' ||
+        shipmentValor === 'ENVIO-VENEZUELA' ||
+        shipmentTitle === 'PENDIENTE POR PAGO' ||
+        estadoPago === 'PENDIENTE POR PAGO'
+
+      const esEnTransito =
+        estadoEnvio === 'ENTRANSITO-VENEZUELA' ||
+        estadoEnvio === 'EN-TRANSITO-VENEZUELA' ||
+        shipmentValor === 'ENTRANSITO-VENEZUELA' ||
+        shipmentValor === 'EN-TRANSITO-VENEZUELA' ||
+        shipmentTitle === 'EN TRANSITO HACIA VENEZUELA' ||
+        (shipmentTitle.includes('TRANSITO') && shipmentTitle.includes('VENEZUELA'))
+
+      return esPendientePorPago || esEnTransito
     }
   }
 }
@@ -521,4 +564,27 @@ export default {
   height: calc(100vh - 150px);
 }
 
+.nota-estimada {
+  background-color: #FCF4D0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  color: #7F6626;
+}
+
+.nota-estimada-icono {
+  color: #7F6626;
+  flex-shrink: 0;
+}
+
+.nota-estimada-texto {
+  font-family: 'myFontRegular', sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #7F6626;
+
+  strong {
+    font-family: 'customfont', sans-serif;
+    font-weight: bold;
+  }
+}
 </style>
