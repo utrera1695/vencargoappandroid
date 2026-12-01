@@ -65,7 +65,7 @@
           </div>
           <img :src="item.img" style="width:70px;height:70px;padding-top:5px" />
           <div
-            class="text-primary titles-font text-bold text-uppercase q-mt-sm"
+            class="text-primary titles-font text-bold text-uppercase q-mt-sm text-center q-px-xs"
           >
             {{ item.title }}
           </div>
