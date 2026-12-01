@@ -1,0 +1,12 @@
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <style>.cls-1{fill:none;stroke:#232784;stroke-miterlimit:10;stroke-width:1.55px;}</style>
+  </defs>
+  <title>shipping details, address card, location pin</title>
+  <polyline class="cls-1" points="12.5 6.5 2 6.5 2 19.5 20.5 19.5 20.5 12.5"/>
+  <rect class="cls-1" x="4.5" y="9" width="3.5" height="3"/>
+  <line class="cls-1" x1="4.5" y1="14.75" x2="13.5" y2="14.75"/>
+  <line class="cls-1" x1="4.5" y1="17.25" x2="10.5" y2="17.25"/>
+  <path class="cls-1" d="M18,2.5A3.8,3.8,0,0,0,14.2,6.3c0,2.7,3.8,6.7,3.8,6.7s3.8-4,3.8-6.7A3.8,3.8,0,0,0,18,2.5Z"/>
+  <circle class="cls-1" cx="18" cy="6.3" r="1.25"/>
+</svg>

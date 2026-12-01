@@ -10,6 +10,11 @@ const routes = [
         meta: { toolbar: true, footer: true }
       },
       {
+        path: '/datos_envio',
+        component: () => import('pages/datos_envio/Index.vue'),
+        meta: { toolbar: false, toolbarRoute: true, title: 'Datos de Envío', backroute: '/index', footer: false, addButton: false }
+      },
+      {
         path: '/prealertas/form',
         component: () => import('pages/prealertas/Form.vue'),
         meta: { toolbar: false, toolbarRoute: true, title: 'Añadir Pre-Alerta', backroute: '/prealertas', footer: false }

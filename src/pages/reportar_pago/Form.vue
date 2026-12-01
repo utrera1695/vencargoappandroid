@@ -347,16 +347,17 @@ export default {
       })
     },
     copyToClipboard (payment) {
-      let content = `NOMBRE: ${payment.name}\n`;
+      const lines = []
+      if (payment.account) lines.push(payment.account)
+      if (payment.type) lines.push(payment.type)
+      if (payment.headline) lines.push(payment.headline)
+      if (payment.id) lines.push(payment.id)
+      if (payment.phone) lines.push(payment.phone)
+      if (payment.extra && payment.extra['ABA ROUTING NUMBER']) lines.push(payment.extra['ABA ROUTING NUMBER'])
+      if (payment.nota) lines.push(payment.nota)
+      if (payment.email) lines.push(payment.email)
 
-      if (payment.account) content += `NRO DE CUENTA: ${payment.account}\n`;
-      if (payment.type) content += `TIPO: ${payment.type}\n`;
-      if (payment.headline) content += `TITULAR: ${payment.headline}\n`;
-      if (payment.id) content += `C.I: ${payment.id}\n`;
-      if (payment.phone) content += `TELÉFONO: ${payment.phone}\n`;
-      if (payment.extra && payment.extra['ABA ROUTING NUMBER']) content += `ABA ROUTING NUMBER: ${payment.extra['ABA ROUTING NUMBER']}\n`;
-      if (payment.nota) content += `NOTA: ${payment.nota}\n`;
-      if (payment.email) content += `CORREO ELECTRÓNICO: ${payment.email}\n`;
+      const content = lines.join('\n')
 
       const el = document.createElement('textarea');  // Crea un nuevo elemento textarea
       el.value = content;                             // Asigna el valor del texto a copiar

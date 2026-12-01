@@ -31,68 +31,6 @@
       </q-list>
     </q-card>
     <a style="display:none" ref="terms" href="https://venezuelacargo.com/terminos-y-condiciones/">Link</a>
-    <section
-      class="q-pa-md"
-    >
-      <q-card
-        class="col-12 q-pa-md my-font-regular row"
-        style="box-shadow: 0px 0px 5px 0px #0000004d; position: relative"
-      >
-        <q-btn
-          @click="copyToClipboard('j')"
-          icon="content_copy"
-          flat
-          round
-          dense
-          color="secondary"
-          style="position: absolute; top: 10px; right: 10px;"
-        />
-
-        <span class="col-12 text-bold">DATOS DE ENVÍO</span> <br><br>
-
-        <span
-          class="col-12"
-        >
-          <strong>Name:</strong>
-          {{ form.codname }}
-        </span>
-
-        <span
-          class="col-12"
-        >
-          <strong>Last name:</strong>
-          VZLACARGO
-        </span>
-
-        <span
-          class="col-12"
-        >
-          <strong>Address:</strong>
-          11017 NW 122ND ST #17
-        </span>
-
-        <span
-          class="col-12"
-        >
-          <strong>City:</strong>
-          MEDLEY
-        </span>
-
-        <span
-          class="col-12"
-        >
-          <strong>State:</strong>
-          FLORIDA
-        </span>
-
-        <span
-          class="col-12"
-        >
-          <strong>Zip code:</strong>
-          33178
-        </span>
-      </q-card>
-    </section>
     <!-- <div class="q-ma-md q-mt-lg row">
       <div> Dirección actual de entrega: </div>
       <q-btn rounded label="cambiar" no-caps color="secondary" dense size="sm" class="q-px-sm q-ml-xs" @click="changeDir()" />
@@ -170,36 +108,6 @@ export default {
         // this.data.city = res.user.address[0].cities_id
         console.log(this.form, 'form')
       } */
-    },
-    copyToClipboard () {
-      let content = `Name: ${this.form.codname}\n`;
-
-      // lastname
-      content += `Last name: VZLACARGO\n`;
-      // address
-      content += `Address: 11017 NW 122ND ST #17\n`;
-      // city
-      content += `City: MEDLEY\n`;
-      // state
-      content += `State: FLORIDA\n`;
-      // zip code
-      content += `Zip code: 33178\n`;
-
-      const el = document.createElement('textarea');  // Crea un nuevo elemento textarea
-      el.value = content;                             // Asigna el valor del texto a copiar
-      document.body.appendChild(el);                  // Añade el textarea al cuerpo del documento
-      el.select();                                    // Selecciona el contenido del textarea
-      try {
-        document.execCommand('copy');                 // Intenta copiar el contenido seleccionado
-        this.$q.notify({
-          message: 'La información ha sido copiada con éxito',
-          color: 'positive',
-        });
-      } catch (err) {
-        this.$q.notify('Failed to copy payment details');
-        console.log('Something went wrong', err);
-      }
-      document.body.removeChild(el);                  // Elimina el textarea del cuerpo del documento después de copiar
     }
   }
 }
